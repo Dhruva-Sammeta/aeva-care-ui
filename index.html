@@ -9,10 +9,13 @@
   <link rel="icon" href="assets/aeva.svg" type="image/svg+xml"/>
   <link rel="stylesheet" href="styles.css"/>
   <script>
-    if ((!location.hash || location.hash === "#top") && "IntersectionObserver" in window &&
-        matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-      document.documentElement.classList.add("hero-intro");
-      window.aevaIntroFallback = setTimeout(() => document.documentElement.classList.remove("hero-intro"), 3500);
+    if (!location.hash || location.hash === "#top") {
+      history.scrollRestoration = "manual";
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("hero-intro");
+        window.aevaIntroFallback = setTimeout(() => document.documentElement.classList.remove("hero-intro"), 3500);
+      }
     }
   </script>
 </head>

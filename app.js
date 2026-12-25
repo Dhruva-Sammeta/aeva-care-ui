@@ -603,6 +603,7 @@ refreshDirectory();
 renderLocations();
 renderPublicContent();
 window.addEventListener("hashchange", () => {
+  history.scrollRestoration = !location.hash || location.hash === "#top" ? "manual" : "auto";
   $$("dialog[open]").forEach(closeDialog);
   closeMenus();
   applyRoute();
