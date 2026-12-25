@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#fbf8fa"/>
+  <meta name="description" content="Explore AEVA’s fictional specialist directory, appointment booking and healthcare workspaces."/>
+  <title>AEVA — Find care</title>
+  <link rel="icon" href="assets/aeva.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script>
+    if ((!location.hash || location.hash === "#top") && "IntersectionObserver" in window &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("hero-intro");
+      window.aevaIntroFallback = setTimeout(() => document.documentElement.classList.remove("hero-intro"), 3500);
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="AEVA Fertility home"><img src="assets/aeva.svg" class="brand-logo" width="78" height="58" alt=""/></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <div class="nav-dropdown">
+          <button type="button" id="careMenu" aria-expanded="false" aria-controls="careLinks">Find care <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <div id="careLinks" class="nav-popover" inert>
+            <a href="#doctors">Find a doctor</a><a href="#services">Care services</a><button data-video>Video consultations</button><button data-resource="checkup">Health check-up packages</button><button data-resource="diagnostics">Diagnostics</button><button data-resource="emergency">Emergency information</button>
+          </div>
+        </div>
+        <a href="#specialities">Specialities</a>
+        <a href="#locations">Locations</a>
+        <a href="#resources">Patient information</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="text-btn portal-trigger" type="button"><svg class="icon"><use href="#i-user"/></svg> Patient portal</button>
+        <button class="btn primary nav-book" data-book type="button">Book a visit <svg class="icon"><use href="#i-arrow-up"/></svg></button>
+        <button class="icon-button mobile-toggle" id="mobileToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="Open navigation"><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" inert>
+      <a href="#doctors">Find a doctor</a><a href="#services">Care services</a><a href="#specialities">Specialities</a><a href="#locations">Locations</a><a href="#resources">Patient information</a>
+      <button class="text-btn portal-trigger">Patient portal</button><button class="btn primary" data-book>Book a visit <svg class="icon"><use href="#i-arrow-up"/></svg></button>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <h1 id="heroTitle">
+          <span class="hero-title-line"><span>Find</span> <span>a</span> <span>specialist.</span></span>
+          <em class="hero-title-line"><span>Plan</span> <span>your</span> <span>visit.</span></em>
+        </h1>
+        <p>Meet your doctor in Hyderabad or online. Manage appointments and reports in your patient portal.</p>
+      </div>
+      <div class="visit-switch" role="radiogroup" aria-label="Visit type">
+        <label><input type="radio" name="visit" form="quickFind" value="" checked/><span>All visits</span></label>
+        <label><input type="radio" name="visit" form="quickFind" value="Clinic visit"/><span><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>In clinic</span></label>
+        <label><input type="radio" name="visit" form="quickFind" value="Video consultation"/><span><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>Video</span></label>
+      </div>
+      <form id="quickFind" class="quick-find" aria-label="Find a doctor">
+        <label class="quick-field quick-name"><span>Doctor name</span><span class="quick-control"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input name="doctor" type="search" placeholder="Search by name"/></span></label>
+        <label class="quick-field"><span>Speciality</span><span class="quick-control"><select name="speciality" id="quickSpeciality"><option value="">Any</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></label>
+        <label class="quick-field"><span>Location</span><span class="quick-control"><select name="location" id="quickLocation"><option value="">All locations</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></label>
+        <button type="submit" class="btn primary"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Find a doctor</button>
+      </form>
+    </section>
+    <section class="section care-services" id="services" aria-labelledby="careServicesTitle">
+      <div class="section-head"><div><h2 id="careServicesTitle">Care services</h2></div><p>Book a video visit, explore screening packages or get ready for your visit.</p></div>
+      <nav class="care-service-grid" aria-label="Patient shortcuts">
+        <button class="care-service" data-video><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span><span><strong>Video consultations</strong><small>Find a specialist for an online visit.</small></span><svg class="icon service-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+        <button class="care-service" data-resource="checkup"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></span><span><strong>Health check-ups</strong><small>Compare screening packages.</small></span><svg class="icon service-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+        <button class="care-service" data-resource="diagnostics"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></span><span><strong>Diagnostics</strong><small>Explore lab testing and imaging.</small></span><svg class="icon service-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+        <a class="care-service" href="#portal/patient/records"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span><strong>Medical records</strong><small>View reports and visit summaries.</small></span><svg class="icon service-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+        <button class="care-service" data-resource="visitor"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span><span><strong>Visitor guide</strong><small>See how to prepare for your visit.</small></span><svg class="icon service-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+        <button class="care-service" data-resource="emergency"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span><span><strong>Emergency information</strong><small>Find guidance for getting urgent help.</small></span><svg class="icon service-arrow" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+      </nav>
+    </section>
+    <section class="portal-showcase" aria-labelledby="showcaseTitle">
+      <div class="section-head showcase-head"><div><h2 id="showcaseTitle">Your patient portal</h2></div><p>Manage appointments, review lab reports and keep track of your visits in one place.</p></div>
+      <div class="hero-product" id="previewMount">
+        <div class="product-glow" aria-hidden="true"></div>
+        <div class="app-shell" id="care" aria-label="Interactive patient dashboard">
+          <div class="app-topbar">
+            <div class="app-address">Patient workspace</div>
+            <button class="text-btn app-portal portal-trigger">Open portal <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+          </div>
+          <div class="app-body">
+            <aside class="app-sidebar">
+              <div class="app-logo"><img src="assets/aeva.svg" class="brand-logo" width="64" height="52" alt="AEVA Fertility"/></div>
+              <nav class="app-nav" aria-label="Dashboard sections"></nav>
+              <div class="sidebar-bottom">
+                <button class="app-nav-item" data-support><svg class="icon"><use href="#i-help"/></svg> <span>Support</span></button>
+                <div class="profile" id="sidebarProfile"></div>
+              </div>
+            </aside>
+            <div class="app-content">
+              <div id="panelContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="workspace" class="workspace" aria-labelledby="workspaceTitle" hidden>
+      <div class="workspace-heading">
+        <div><a class="text-btn workspace-back" href="#top">Back to website</a><h1 id="workspaceTitle">Patient portal</h1><p>Demo workspace · Use fictional information only.</p></div>
+        <nav class="role-switch" aria-label="Demo workspaces"><a href="#portal/patient">Patient</a><a href="#portal/doctor">Doctor</a><a href="#portal/admin">Administration</a></nav>
+      </div>
+      <div id="workspaceMount"></div>
+    </section>
+
+    <section class="section speciality-section" id="specialities">
+      <div class="section-head">
+        <div><h2>Explore specialities</h2></div>
+        <p>Choose a department to find a specialist and see available visit times.</p>
+      </div>
+      <div class="specialities-grid" id="specialityGrid"></div>
+      <div class="section-footer"><button class="btn secondary" id="showAllSpecialities">View all specialities <svg class="icon"><use href="#i-arrow-right"/></svg></button></div>
+    </section>
+
+    <section class="doctor-section" id="doctors">
+      <div class="section">
+        <div class="section-head">
+          <div><h2 tabindex="-1">Specialist directory</h2></div>
+          <p>Filter doctors by speciality, location or visit type.</p>
+        </div>
+        <div class="directory-toolbar">
+          <label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="doctorSearch" placeholder="Search doctors or specialities" aria-label="Search doctors"/></label>
+          <label class="select-field"><svg class="icon"><use href="#i-pin"/></svg><select id="locationFilter" aria-label="Filter by location"><option value="">All locations</option></select></label>
+          <label class="select-field"><svg class="icon"><use href="#i-filter"/></svg><select id="specialityFilter" aria-label="Filter by speciality"><option value="">All specialities</option></select></label>
+          <label class="select-field"><svg class="icon"><use href="#i-video"/></svg><select id="modeFilter" aria-label="Filter by consultation type"><option value="">All visit types</option><option value="Clinic visit">Clinic visit</option><option value="Video consultation">Video consultation</option></select></label>
+        </div>
+        <div class="directory-results"><span id="doctorCount" role="status"></span><button type="button" class="text-btn" id="resetFilters">Clear filters</button></div>
+        <div class="doctor-grid" id="doctorGrid"></div>
+      </div>
+    </section>
+    <section class="section locations-section" id="locations">
+      <div class="section-head">
+        <div><h2>Hospital locations</h2></div>
+        <p>Explore sample care centres in Hyderabad and see which specialists are listed at each.</p>
+      </div>
+      <div class="location-grid" id="locationGrid"></div>
+    </section>
+    <section class="section resources-section" id="resources">
+      <div class="section-head">
+        <div><h2>Patient information</h2></div>
+        <p>Plan your visit, explore billing and insurance, or find guidance for international patients.</p>
+      </div>
+      <div class="resource-grid">
+        <button class="resource-card resource-featured" data-resource="health"><div class="resource-top"><span class="resource-icon"><svg class="icon"><use href="#i-heart"/></svg></span><svg class="icon arrow"><use href="#i-arrow-up"/></svg></div><div><h3>Health library</h3><p>Explore care topics and trusted health-information resources.</p></div><div class="resource-illustration"><span><svg class="icon"><use href="#i-book"/></svg></span><div class="lines"><i></i><i></i><i></i></div></div></button>
+        <button class="resource-card" data-resource="checkup"><div class="resource-top"><span class="resource-icon"><svg class="icon"><use href="#i-activity"/></svg></span><svg class="icon arrow"><use href="#i-arrow-up"/></svg></div><h3>Health check-ups</h3><p>Explore preventive care and routine screening.</p></button>
+        <button class="resource-card" data-resource="visitor"><div class="resource-top"><span class="resource-icon"><svg class="icon"><use href="#i-info"/></svg></span><svg class="icon arrow"><use href="#i-arrow-up"/></svg></div><h3>Patient & visitor guide</h3><p>Know what to bring and what to expect at your visit.</p></button>
+        <button class="resource-card" data-resource="international"><div class="resource-top"><span class="resource-icon"><svg class="icon"><use href="#i-globe"/></svg></span><svg class="icon arrow"><use href="#i-arrow-up"/></svg></div><h3>International patients</h3><p>Find help with planning care away from home.</p></button>
+        <button class="resource-card" data-resource="billing"><div class="resource-top"><span class="resource-icon"><svg class="icon"><use href="#i-wallet"/></svg></span><svg class="icon arrow"><use href="#i-arrow-up"/></svg></div><h3>Billing & insurance</h3><p>Navigate payments and insurance questions.</p></button>
+      </div>
+    </section>
+    <section class="section library-section" id="library" aria-labelledby="libraryTitle">
+      <div class="section-head"><div><h2 id="libraryTitle">The care journal.</h2></div><p>Practical guides for planning and following up on your visits.</p></div>
+      <div class="journal-grid" id="articleGrid"></div>
+    </section>
+    <section class="section help-section" id="help" aria-labelledby="helpTitle">
+      <div><h2 id="helpTitle">Questions about<br/><em>your visit?</em></h2><button class="btn secondary" data-resource="support">Contact & support</button></div>
+      <div id="faqList" class="faq-list"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner"><div><a class="brand" href="#top" aria-label="AEVA Fertility home"><img src="assets/aeva.svg" class="brand-logo" width="78" height="65" alt=""/></a></div><div class="footer-links"><a href="#help">FAQs</a><button class="text-btn" data-resource="emergency">Emergency information</button><a href="#portal/doctor">Doctor workspace</a><a href="#portal/admin">Administration</a></div></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> AEVA · UI concept</span><span>Demo only. No real clinical information or booking service.</span></div>
+  </footer>
+
+  <dialog id="bookingDialog" class="modal" aria-labelledby="bookingTitle">
+    <div class="modal-inner"><div class="modal-header"><div><span class="eyebrow">APPOINTMENT</span><h2 id="bookingTitle">Book your visit</h2></div><button class="icon-button close-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></div><div id="bookingContent"></div></div>
+  </dialog>
+  <dialog id="infoDialog" class="modal" aria-labelledby="infoTitle"><div class="modal-inner"><div class="modal-header"><div><span class="eyebrow" id="infoEyebrow">CARE</span><h2 id="infoTitle"></h2></div><button class="icon-button close-modal" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></div><div id="infoContent"></div></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="float-icon mint"><svg class="icon"><use href="#i-check"/></svg></span><span id="toastText"></span></div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-definitions" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M6 3H4v7a5 5 0 0 0 10 0V3h-2M6 3v2m6-2v2m-3 10v2a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 5m0 3h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6m10-16-7 7m-9 9 7-7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.5c0 4.2-5.4 8.4-8.8 11-3.4-2.6-8.8-6.8-8.8-11a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3.5 3.5 0 0 0-6.8 1.2A4.5 4.5 0 0 0 4 14a4 4 0 0 0 3 5 3 3 0 0 0 5-2m0-12a3.5 3.5 0 0 1 6.8 1.2A4.5 4.5 0 0 1 20 14a4 4 0 0 1-3 5 3 3 0 0 1-5-2V5m-5 6h2m6 0h2"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24"><path d="M6.5 9.5a3.2 3.2 0 1 1 3-3L15 12a3.3 3.3 0 1 1 3 3l-5.5-5.5-3 3L15 18a3.2 3.2 0 1 1-3-3L6.5 9.5Z" transform="rotate(-5 12 12)"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 3.8c0 2 1 3 3 3M8.5 11h.01m7 0h.01M9 15a4 4 0 0 0 6 0"/></symbol>
+    <symbol id="i-lungs" viewBox="0 0 24 24"><path d="M11 3v8l-3 2m5-10v8l3 2M9 5c-3-1-6 6-6 11 0 4 5 4 7 2 1-1 1-4 1-7M15 5c3-1 6 6 6 11 0 4-5 4-7 2-1-1-1-4-1-7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h18m0 3h-6a2 2 0 0 0 0 4h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1v14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5h11v16m0-12h5v12M2 21h20M7 8h2m2 0h1M7 12h2m2 0h1m-5 4h2m2 0h1m5-3h1m-1 4h1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zm5 4h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></symbol>
+  </svg>
+  <script src="demo-data.js" defer></script>
+  <script src="workspace.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

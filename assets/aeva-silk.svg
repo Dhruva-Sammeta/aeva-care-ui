@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 670" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".36" stop-color="#d992bf" stop-opacity=".4"/>
+      <stop offset=".56" stop-color="#bf70a7" stop-opacity=".53"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity=".78"/>
+      <stop offset=".84" stop-color="#edcde4" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#e6b2d2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".18" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/>
+      <stop offset=".38" stop-color="#e8b7df" stop-opacity=".35"/>
+      <stop offset=".65" stop-color="#a56da8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+    </linearGradient>
+    <g id="petal" stroke="#fff" stroke-opacity=".7" stroke-width="1.4">
+      <path fill="url(#silk)" d="M-40 32C330 132 118 524 680 615C320 595 32 445-40 180Z"/>
+      <path fill="url(#fold)" d="M-40 185C244 193 105 553 610 645C324 630 197 367-40 425Z"/>
+      <path fill="url(#silk)" d="M-40 318C170 282 295 650 724 608C375 711 89 622-40 470Z"/>
+      <path fill="url(#fold)" d="M-40 456C215 271 278 603 595 662L-40 680Z"/>
+    </g>
+  </defs>
+  <use href="#petal"/>
+  <use href="#petal" transform="translate(1440 -124) scale(-1.04 1.18)"/>
+</svg>
