@@ -1271,6 +1271,28 @@ body:not(.workspace-open) .header { margin-bottom: calc(-1 * var(--nav-height));
   background: linear-gradient(transparent 71%,var(--bg)), url("assets/aeva-silk.svg") center / 100% 100% no-repeat;
 }
 .hero h1 { margin-top: 0; }
+.hero {
+  padding-top: calc(var(--nav-height) + clamp(20px, 3.2vw, 48px));
+}
+.hero-brand {
+  margin-bottom: clamp(12px, 2vw, 24px);
+}
+.hero-brand img {
+  display: block;
+  width: clamp(80px, 10vw, 124px);
+  height: auto;
+}
+.header .brand { transition: opacity .35s ease, visibility .35s; }
+body:not(.workspace-open) .header:not(.past-hero) .brand {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro .hero-brand { animation: intro-detail .68s ease-out backwards; }
+  .hero-title-line { --start: .22s; }
+  .hero-title-line + .hero-title-line { --start: .48s; }
+}
 .hero h1 em { padding-bottom: .06em; }
 .hero h1 em > span {
   background: linear-gradient(112deg,#703760 12%,#ac548c 53%,#693367 90%);

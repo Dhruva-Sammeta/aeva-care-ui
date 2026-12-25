@@ -611,9 +611,15 @@ applyRoute();
 
 if (document.documentElement) {
   const header = $(".header");
-  const updateDepth = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  const hero = $(".hero");
+  const updateDepth = () => {
+    header.classList.toggle("scrolled", window.scrollY > 8);
+    header.classList.toggle("past-hero", hero.getBoundingClientRect().bottom <= header.offsetHeight);
+  };
   updateDepth();
   window.addEventListener("scroll", updateDepth, { passive: true });
+  window.addEventListener("resize", updateDepth);
+  window.addEventListener("hashchange", updateDepth);
 }
 
 if ("IntersectionObserver" in window && document.documentElement) {
